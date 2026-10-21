@@ -1,0 +1,22 @@
+[project]
+name = "ccewredirect"
+version = "0.1.0"
+description = "Redirect from urls like `/charity/123456` to the appropriate page on the Charity Commission website"
+readme = "readme.md"
+authors = [{ name = "David Kane", email = "david@dkane.net" }]
+requires-python = ">=3.14"
+dependencies = [
+    "flask",
+    "mechanicalsoup",
+    "lxml",
+    "python-dotenv",
+    "gunicorn",
+    "ruff",
+]
+
+[tool.ruff]
+lint.select = ["E", "F", "I", "ICN001", "ICN002", "ICN003"]
+lint.ignore = ['E501']
+
+[tool.ruff.lint.flake8-import-conventions.extend-aliases]
+"datetime" = "dt"

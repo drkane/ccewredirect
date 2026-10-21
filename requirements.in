@@ -1,7 +1,0 @@
-flask
-mechanicalsoup
-black
-isort
-lxml
-python-dotenv
-gunicorn

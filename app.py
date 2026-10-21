@@ -1,4 +1,4 @@
-import datetime
+import datetime as dt
 
 import mechanicalsoup
 from flask import Flask, abort, redirect, request
@@ -42,7 +42,7 @@ def charity(regno: str):
 def accounts(regno: str, fyend: str):
     user_agent = request.headers.get("User-Agent")
     try:
-        fyend = datetime.datetime.strptime(fyend, "%Y-%m-%d")
+        fyend = dt.datetime.strptime(fyend, "%Y-%m-%d")
     except ValueError as e:
         abort(400, description=str(e))
     charity_url = get_charity_url(regno)
